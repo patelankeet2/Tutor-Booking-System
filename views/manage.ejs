@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header1.ejs') %>
+    <title>Manage Availability</title>
+</head>
+<body>
+    <%- include('partials/navbar3.ejs') %>
+
+    <div class="container">
+        <h2>Manage Availability</h2>
+
+        <form action="/manage" method="POST">
+            <div class="mb-3">
+                <label for="course_id" class="form-label">Course</label>
+                <select id="course_id" name="course_id" class="form-select" required>
+                    <% courses.forEach(function(course) { %>
+                        <option value="<%= course.id %>">
+                            <%= course.name %> - <%= course.level %>
+                        </option>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="available_date" class="form-label">Available Date</label>
+                <input type="date" id="available_date" name="available_date" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="start_time" class="form-label">Start Time</label>
+                <input type="time" id="start_time" name="start_time" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="end_time" class="form-label">End Time</label>
+                <input type="time" id="end_time" name="end_time" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Availability</button>
+        </form>
+
+        <h3>Current Availability</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Course</th>
+                    <th>Level</th>
+                    <th>Date</th>
+                    <th>From</th>
+                    <th>To</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% availability.forEach(function(item, index) { %>
+                    <tr>
+                        <td><%= index + 1 %></td>
+                        <td><%= item.course_name %></td>
+                        <td><%= item.course_level %></td>
+                        <td><%= item.available_date %></td>
+                        <td><%= item.start_time %></td>
+                        <td><%= item.end_time %></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

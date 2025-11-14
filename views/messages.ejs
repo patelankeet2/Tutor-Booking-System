@@ -1,0 +1,38 @@
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    var socket = io();
+
+    // Listen for new messages
+    socket.on('message', function(data) {
+        var messagesDiv = document.getElementById('messages');
+        messagesDiv.innerHTML += `<p><strong>${data.sender}:</strong> ${data.message}</p>`;
+    });
+
+    // Send a message
+    function sendMessage() {
+        var messageInput = document.getElementById('messageInput');
+        var message = messageInput.value;
+        socket.emit('message', { sender: '<%= user.name %>', message: message });
+        messageInput.value = '';
+    }
+</script>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <h4>Messages</h4>
+            <div id="messages" style="overflow-y: auto; height: 400px;">
+                <% messages.forEach(function(message) { %>
+                    <p><strong><%= message.sender_name %>:</strong> <%= message.message %></p>
+                <% }) %>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h4>Chat with User <%= receiverId %></h4>
+            <form action="/messages/<%= receiverId %>" method="POST">
+                <textarea name="message" class="form-control" rows="3"></textarea>
+                <button type="submit" class="btn btn-primary mt-2">Send</button>
+            </form>
+        </div>
+    </div>
+</div>

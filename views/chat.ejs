@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat</title>
+    <style>
+        #messages { height: 300px; overflow-y: scroll; }
+        .message { margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Chat with User <%= userId %></h1>
+    <div id="messages"></div>
+    <input type="text" id="messageInput" placeholder="Type a message">
+    <button id="sendButton">Send</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const conversationId = '<%= conversationId %>';
+        const userId = '<%= user.id %>';
+
+        socket.emit('joinConversation', conversationId);
+
+        document.getElementById('sendButton').addEventListener('click', () => {
+            const message = document.getElementById('messageInput').value;
+            if (message.trim() === '') return;
+            socket.emit('sendMessage', { conversationId, senderId: userId, message });
+            document.getElementById('messageInput').value = '';
+        });
+
+        socket.on('receiveMessage', (data) => {
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message';
+            messageElement.textContent = `${data.senderId}: ${data.message}`;
+            document.getElementById('messages').appendChild(messageElement);
+        });
+    </script>
+</body>
+</html>

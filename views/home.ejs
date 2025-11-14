@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header1.ejs') %>
+    <link rel="stylesheet" href="/public/styles.css"> <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <%- include('partials/navbar1.ejs') %>
+    
+    <!-- Background Video -->
+    <video class="background-video" autoplay muted loop>
+        <source src="/public/images/home.mp4" type="video/mp4"> 
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="container">
+        <h2>Otago Polytechnic Auckland International Campus</h2>
+        <p>Welcome to Otago tutor-booking web application.</p>
+        <p>This platform allows students to connect with tutors for various courses and subjects, ensuring a seamless booking experience.</p>
+        <a href="/register" class="button"><i class="fas fa-user-plus"></i> Register Now</a>
+    </div>
+    <%- include('partials/footer') %>
+</body>
+</html>

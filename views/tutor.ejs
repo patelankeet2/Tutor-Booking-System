@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header1.ejs') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/styles.css">
+</head>
+<body>
+    <%- include('partials/navbar3.ejs') %>
+    <div class="container">
+        <!-- Personalize the welcome message with the tutor's name -->
+        <h1>Welcome, <%= tutorName %>!</h1>
+        <p>You have successfully logged in to your <span class="highlight">Tutor Dashboard</span>.</p>
+        <p>From here, you can manage your availability and view student's bookings.</p>
+        <p>Remember, your guidance and support make a significant difference in your students' academic journey.</p>
+        <a href="/manage" class="btn">Manage Availability</a>
+        <a href="/tutorBookings" class="btn btn-secondary">View Bookings</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header1.ejs') %>
+    <title>Book a Tutor</title>
+</head>
+<body>
+    <%- include('partials/navbar2.ejs') %>
+
+    <div class="container">
+        <h2>Book a Tutor</h2>
+        <form action="/booking" method="POST">
+            <div class="mb-3">
+                <label for="course_id" class="form-label">Select Course</label>
+                <select id="course_id" name="course_id" class="form-select" required onchange="updateTutors()">
+                    <option value="" disabled selected>Select a course</option>
+                    <% courses.forEach(function(course) { %>
+                        <option value="<%= course.id %>"><%= course.name %> - <%= course.level %></option>
+                    <% }); %>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="tutor_id" class="form-label">Select Tutor</label>
+                <select id="tutor_id" name="tutor_id" class="form-select" required onchange="setAvailabilityDetails(this)">
+                    <option value="" disabled selected>Select a tutor</option>
+                    <!-- Options will be dynamically populated based on course selection -->
+                </select>
+            </div>
+
+            <!-- Hidden fields to store booking date and time -->
+            <input type="hidden" id="booking_date" name="booking_date">
+            <input type="hidden" id="start_time" name="start_time">
+            <input type="hidden" id="end_time" name="end_time">
+
+            <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" class="form-control" rows="4" placeholder="Explain why you want to book this tutor" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Booking</button>
+        </form>
+    </div>
+
+    <script>
+        function updateTutors() {
+            const courseId = document.getElementById('course_id').value;
+
+            if (courseId) {
+                fetch(`/getTutors?course_id=${courseId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const tutorSelect = document.getElementById('tutor_id');
+                        tutorSelect.innerHTML = '<option value="" disabled selected>Select a tutor</option>'; // Clear existing options
+
+                        data.forEach(tutor => {
+                            const option = document.createElement('option');
+                            option.value = tutor.tutor_id;
+
+                            // Formatting the date and time for display
+                            const availableDate = new Date(tutor.available_date);
+                            const formattedDate = availableDate.toLocaleDateString(); // Format date in a readable way
+                            const startTime = tutor.start_time;
+                            const endTime = tutor.end_time;
+
+                            option.textContent = `${tutor.tutor_name} - ${formattedDate} (from ${startTime} to ${endTime})`;
+                            option.setAttribute('data-available-date', tutor.available_date);
+                            option.setAttribute('data-start-time', startTime);
+                            option.setAttribute('data-end-time', endTime);
+
+                            tutorSelect.appendChild(option);
+                        });
+                    })
+                    .catch(error => console.error('Error fetching tutors:', error));
+            } else {
+                const tutorSelect = document.getElementById('tutor_id');
+                tutorSelect.innerHTML = '<option value="" disabled selected>Select a tutor</option>'; // Reset options
+            }
+        }
+
+        function setAvailabilityDetails(select) {
+            const selectedOption = select.options[select.selectedIndex];
+            const availableDate = selectedOption.getAttribute('data-available-date');
+            const startTime = selectedOption.getAttribute('data-start-time');
+            const endTime = selectedOption.getAttribute('data-end-time');
+
+            // Set the hidden input fields
+            document.getElementById('booking_date').value = availableDate;
+            document.getElementById('start_time').value = startTime;
+            document.getElementById('end_time').value = endTime;
+        }
+    </script>
+</body>
+</html>

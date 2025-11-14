@@ -1,0 +1,288 @@
+/* Global Container */
+.form-container {
+    max-width: 600px; /* Set maximum width */
+    margin: 50px auto; /* Center container horizontally with top/bottom margin */
+    padding: 30px; /* Add padding inside the container */
+    background-color: rgba(233, 231, 249, 0.822); /* Light background color with transparency */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow effect */
+}
+
+/* Logo styling */
+.logo {
+    width: 280px; /* Set width of the logo */
+    height: 48px; /* Set height of the logo */
+}
+
+/* Navbar link styling */
+.navbar-nav .nav-link {
+    font-size: 1.2rem; /* Increase font size */
+    color: #0f0101; /* Set font color to black */
+}
+
+/* Input Fields */
+.form-control, .form-select {
+    margin-bottom: 20px; /* Space below input fields */
+    padding: 10px; /* Padding inside input fields */
+    font-size: 1rem; /* Set font size */
+    border-radius: 5px; /* Rounded corners */
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #007bff; /* Primary button background color */
+    border-color: #007bff; /* Primary button border color */
+    padding: 10px 20px; /* Padding inside the button */
+    font-size: 1rem; /* Set font size */
+    width: 100%; /* Full width */
+    margin-bottom: 20px; /* Space below button */
+    transition: background-color 0.3s, border-color 0.3s; /* Smooth transition for background and border color changes */
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Darker background color on hover */
+    border-color: #004085; /* Darker border color on hover */
+}
+
+.btn {
+    display: inline-block; /* Inline block display */
+    padding: 12px 25px; /* Padding inside button */
+    font-size: 16px; /* Set font size */
+    color: black; /* Text color */
+    background-color: #b3d6ff; /* Button background color */
+    border: none; /* Remove border */
+    border-radius: 8px; /* Rounded corners */
+    text-decoration: none; /* Remove underline from text */
+    margin: 10px; /* Space around button */
+    transition: background-color 0.3s, transform 0.3s; /* Smooth transition for background color and scale change */
+}
+
+.btn:hover {
+    background-color: #0056b3; /* Darker background color on hover */
+    transform: scale(1.05); /* Slightly increase size on hover */
+}
+
+.btn-secondary {
+    display: inline-block; /* Inline block display */
+    padding: 12px 25px; /* Padding inside button */
+    font-size: 16px; /* Set font size */
+    color: black; /* Text color */
+    background-color: #b3d6ff; /* Button background color */
+    border: none; /* Remove border */
+    border-radius: 8px; /* Rounded corners */
+    text-decoration: none; /* Remove underline from text */
+    margin: 10px; /* Space around button */
+    transition: background-color 0.3s, transform 0.3s; /* Smooth transition for background color and scale change */
+}
+
+.btn-secondary:hover {
+    background-color: #007bff; /* Darker background color on hover */
+    transform: scale(1.05); /* Slightly increase size on hover */
+}
+
+/* Center Text */
+.text-center {
+    text-align: center; /* Center-align text */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 20px; /* Reduce padding on smaller screens */
+    }
+    
+    h2 {
+        font-size: 2rem; /* Decrease font size for headings on smaller screens */
+    }
+}
+
+@media (max-width: 576px) {
+    .login-card {
+        padding: 2rem; /* Adjust padding for smaller screens */
+    }
+
+    h2 {
+        font-size: 24px; /* Further decrease font size for headings */
+    }
+}
+
+/* Home Page */
+html, body {
+    height: auto; /* Allow auto height */
+    margin: 0; /* Remove default margin */
+    overflow: auto; /* Allow scrolling */
+}
+
+.container {
+    max-width: auto; /* Remove max-width constraint */
+    margin: 50px auto; /* Center container horizontally with top/bottom margin */
+    background-color: rgba(255, 255, 255, 0.8); /* Light background color with transparency */
+    padding: 40px; /* Add padding inside container */
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1); /* Larger shadow effect */
+    border-radius: 12px; /* More rounded corners */
+    position: relative; /* Position relative for background overlay */
+    z-index: 1; /* Set stacking order */
+    text-align: center; /* Center-align text */
+    overflow: auto; /* Allow scrolling */
+    max-height: auto; /* Remove max-height constraint */
+    padding-bottom: 60px; /* Add bottom padding */
+}
+
+.container::before {
+    content: ""; /* Empty content for overlay */
+    position: absolute; /* Absolute positioning */
+    top: 0; /* Align with top */
+    left: 0; /* Align with left */
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.2) 0%, rgba(13, 110, 253, 0) 100%); /* Gradient overlay */
+    z-index: 0; /* Behind other content */
+    pointer-events: none; /* Ignore pointer events */
+}
+
+video.background-video {
+    position: absolute; /* Absolute positioning */
+    top: 0; /* Align with top */
+    left: 0; /* Align with left */
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    object-fit: cover; /* Cover the container */
+    z-index: -1; /* Behind other content */
+}
+
+h2 {
+    color: #0d6efd; /* Heading color */
+    font-size: 32px; /* Set font size */
+    margin-bottom: 20px; /* Space below heading */
+    position: relative; /* Position relative for stacking context */
+    z-index: 1; /* Above background overlay */
+}
+
+p {
+    color: #333; /* Paragraph color */
+    font-size: 18px; /* Set font size */
+    line-height: 1.8; /* Line height for readability */
+    position: relative; /* Position relative for stacking context */
+    z-index: 1; /* Above background overlay */
+}
+
+.button {
+    display: inline-block; /* Inline block display */
+    padding: 10px 20px; /* Padding inside button */
+    font-size: 16px; /* Set font size */
+    color: #fff; /* Text color */
+    background-color: #0d6efd; /* Button background color */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Rounded corners */
+    text-decoration: none; /* Remove underline from text */
+    cursor: pointer; /* Pointer cursor on hover */
+    margin-top: 20px; /* Space above button */
+    transition: background-color 0.3s, transform 0.3s; /* Smooth transition for background color and scale change */
+}
+
+.button:hover {
+    background-color: #0056b3; /* Darker background color on hover */
+    transform: scale(1.05); /* Slightly increase size on hover */
+}
+
+.button i {
+    margin-right: 8px; /* Space between icon and text */
+}
+
+/* Navbar styling */
+.navbar {
+    background-color: #0d6efd; /* Navbar background color */
+    padding: 10px 20px; /* Padding inside navbar */
+    color: #0d2513; /* Navbar text color */
+    text-align: center; /* Center-align text */
+}
+
+.navbar a {
+    color: #a73333; /* Navbar link color */
+    text-decoration: none; /* Remove underline from links */
+    margin: 0 10px; /* Space between links */
+    font-size: 18px; /* Set font size */
+}
+
+.navbar a:hover {
+    text-decoration: underline; /* Underline on hover */
+}
+
+/* Table Styling */
+.table {
+    width: 100%; /* Full width */
+    border-collapse: collapse; /* Collapse borders */
+}
+
+.table th, .table td {
+    border: 1px solid #ddd; /* Light border */
+    padding: 8px; /* Padding inside cells */
+    text-align: left; /* Align text to the left */
+}
+
+.table th {
+    background-color: #f4f4f4; /* Header background color */
+}
+
+/* Specific Styles for Login Page */
+.background-overlay {
+    background: linear-gradient(to right, #aecdfb, #889cb9); /* Gradient background for overlay */
+}
+
+.login-card {
+    background-color: #ffffff; /* Card background color */
+    max-width: 400px; /* Set maximum width */
+    width: 100%; /* Full width */
+    padding: 2rem; /* Add padding inside card */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); /* Shadow effect */
+    border-radius: 8px; /* Rounded corners */
+}
+
+h2 {
+    color: #333; /* Heading color */
+    font-size: 28px; /* Set font size */
+    font-weight: 700; /* Bold font weight */
+}
+
+.form-label {
+    color: #555; /* Label color */
+}
+
+.form-control {
+    border-radius: 4px; /* Rounded corners */
+    border: 1px solid #ccc; /* Light border */
+}
+
+.btn-primary {
+    background-color: #007bff; /* Primary button background color */
+    border: 1px solid #007bff; /* Primary button border color */
+    padding: 10px 20px; /* Padding inside button */
+    font-size: 1rem; /* Set font size */
+    width: 100%; /* Full width */
+    margin-bottom: 20px; /* Space below button */
+    transition: background-color 0.3s, border-color 0.3s; /* Smooth transition for background color and border color */
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Darker background color on hover */
+    border-color: #004085; /* Darker border color on hover */
+}
+
+.link-primary {
+    color: #007bff; /* Link color */
+    text-decoration: none; /* Remove underline */
+}
+
+.link-primary:hover {
+    text-decoration: underline; /* Underline on hover */
+    color: #0056b3; /* Darker link color on hover */
+}
+
+/* Navbar styling */
+.navbar {
+    background-color: green; /* Update navbar background color to green */
+}
+
+footer  {
+    text-align: center;/* align text at centre*/
+}

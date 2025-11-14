@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header1.ejs') %>
+    <title>Your Bookings</title>
+</head>
+<body>
+    <%- include('partials/navbar3.ejs') %>
+    <div class="container">
+        <h2>Your Bookings</h2>
+
+        <% if (bookings.length > 0) { %>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Level</th>
+                        <th>Booking Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% bookings.forEach(function(booking) { %>
+                        <tr>
+                            <td><%= booking.student_name %></td>
+                            <td><%= booking.course_name %></td>
+                            <td><%= booking.course_level %></td>
+                            <td>
+                                <% 
+                                    const bookingDate = new Date(booking.booking_date);
+                                    const formattedDate = bookingDate.toLocaleDateString(); 
+                                %>
+                                <%= formattedDate %>
+                            </td>
+                            <td><%= booking.start_time %></td>
+                            <td><%= booking.end_time %></td>
+                            <td><%= booking.message %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <p>No bookings have been made yet.</p>
+        <% } %>
+    </div>
+</body>
+</html>

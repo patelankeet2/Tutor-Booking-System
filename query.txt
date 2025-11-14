@@ -1,0 +1,40 @@
+CREATE TABLE bookings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    tutor_id INT NOT NULL,
+    course_id INT NOT NULL,
+    booking_date DATE NOT NULL,
+    start_time TIME NOT NULL,  -- Adding start_time
+    end_time TIME NOT NULL,    -- Adding end_time
+    message TEXT,
+    FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (tutor_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
+);
+
+CREATE TABLE availability (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tutor_id INT NOT NULL,
+    course_id INT NOT NULL,
+    available_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    FOREIGN KEY (tutor_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
+);
+
+CREATE TABLE courses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    level ENUM('Bachelor', 'Post Graduate','') NOT NULL
+);
+
+INSERT INTO `courses` (`id`, `name`, `level`) VALUES
+(1, 'Information Technnology', 'Bachelor'),
+(2, 'Applied Management', 'Bachelor'),
+(3, 'Applied Management', 'Post Graduate'),
+(4, 'Construction', 'Bachelor'),
+(5, 'English', '');
+
+
+

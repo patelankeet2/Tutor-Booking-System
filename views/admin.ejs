@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header1.ejs') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/styles.css">
+</head>
+<body>
+    <%- include('partials/navbar4.ejs') %>
+
+    <div class="container">
+        <h1>Welcome, <%= adminName %>!</h1>
+        <p>You have successfully logged in to your <span class="highlight">Admin Dashboard</span>.</p>
+        <p>From here, you can manage users, bookings, and system settings to ensure smooth operation of the platform.</p>
+        <p>Ensure everything runs smoothly and assist where needed to keep the platform efficient.</p>
+        <a href="/manageUsers" class="btn">Manage Users</a>
+        <a href="/manageBookings" class="btn btn-secondary">Manage Bookings</a>
+    </div>
+</body>
+</html>
